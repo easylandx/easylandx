@@ -1056,7 +1056,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     var web="https://wa.me/"+(ph||"")+"?text="+encodeURIComponent(text||"");
     if(android&&!/Firefox/i.test(ua)){ location.href="intent://send?"+q+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent(web)+";end"; return; }
     if(android||ios){ location.href=web; return; }
-    var w=window.open("https://web.whatsapp.com/send?"+q,"_blank","noopener"); if(!w) location.href="https://web.whatsapp.com/send?"+q;
+    var w=window.open("https://web.whatsapp.com/send?"+q,"_blank"); if(w){ try{ w.opener=null; }catch(x){} } else { location.href="https://web.whatsapp.com/send?"+q; }
   };
   document.addEventListener("click",function(e){
     if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
